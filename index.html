@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luis Navarro — Archivo fotográfico</title>
+    <meta
+      name="description"
+      content="Archivo y tienda directa de Luis Navarro Vega. Copias fotográficas de conservación sin recortes."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%230e0e0d%22/></svg>"
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="hero-svg-defs" aria-hidden="true">
+      <defs>
+        <filter
+          id="hero-grain-filter"
+          x="-4%"
+          y="-4%"
+          width="108%"
+          height="108%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            id="hero-turb"
+            type="fractalNoise"
+            baseFrequency="0.72"
+            numOctaves="2"
+            seed="1"
+            result="noise"
+          />
+          <feDisplacementMap
+            id="hero-disp"
+            in="SourceGraphic"
+            in2="noise"
+            scale="0"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+
+    <header class="top">
+      <a href="#inicio" class="top__name">Luis Navarro</a>
+      <nav class="top__nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <button
+          type="button"
+          class="top__cart"
+          id="cart-open-btn"
+          aria-label="Abrir bolsa"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.5 6.25h11l-.75 8.75H4.25L3.5 6.25Z" />
+            <path d="M6.5 6.25V5a2.5 2.5 0 0 1 5 0v1.25" />
+          </svg>
+          <span class="top__cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main id="inicio">
+          <!-- 1 · HERO -->
+          <section class="hero" aria-label="Presentación">
+            <div class="hero-bg" id="hero-bg" aria-hidden="true">
+              <div class="hero-bg__slides" id="hero-bg-slides">
+                <img
+                  class="hero-bg__img is-active"
+                  src="https://www.captionmagazine.org/wp-content/uploads/2021/07/RS2333_NIZ-3-scr.jpg"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                />
+                <img
+                  class="hero-bg__img"
+                  src="https://www.captionmagazine.org/wp-content/uploads/2021/07/RS2349_NIZ-19-scr.jpg"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                />
+                <img
+                  class="hero-bg__img"
+                  src="https://www.captionmagazine.org/wp-content/uploads/2021/07/RS2350_NIZ-20-scr.jpg"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <canvas class="hero-bg__canvas" id="hero-shader-canvas"></canvas>
+            </div>
+
+            <div class="hero__content">
+              <h1 class="hero__title">
+                Llena tu espacio<br />con historia viva.
+              </h1>
+
+              <div class="hero__meta">
+                <p class="hero__claim">
+                  La obra de <strong>Luis Navarro</strong>, testigo
+                  imprescindible del Chile contemporáneo, hoy sale de su archivo
+                  para llegar a tus manos.
+                  <strong
+                    >Adquiere copias certificadas de colección en una iniciativa
+                    de difusión y retribución directa para el fotógrafo.</strong
+                  >
+                </p>
+
+                <div class="hero__actions">
+                  <a href="#catalogo" class="hero__cta">Explorar catálogo</a>
+                  <a href="#trayectoria" class="hero__cta hero__cta--secondary"
+                    >Conocer su historia</a
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 · CATÁLOGO -->
+          <section
+            class="catalog"
+            id="catalogo"
+            aria-labelledby="catalog-heading"
+          >
+            <ol class="catalog-grid" id="catalog-grid" aria-live="polite"></ol>
+          </section>
+
+          <!-- 3 · COPIAS, PAPEL Y DESPACHO -->
+          <section
+            class="edition"
+            id="edicion"
+            aria-labelledby="edition-heading"
+          >
+            <div class="edition__head">
+              <h2 id="edition-heading">Copias y despacho</h2>
+              <p class="edition__lead">
+                Cada fotografía se produce a pedido en laboratorio especializado
+                bajo estándares de archivo, lista para conservar o enmarcar.
+              </p>
+            </div>
+
+            <ul class="edition__grid">
+              <li class="edition__item">
+                <h3>Papel de conservación</h3>
+                <p>
+                  Impresión Fine Art con tintas pigmentadas de archivo sobre
+                  papel 100% algodón libre de ácido (310 g/m²), con negros
+                  profundos y estabilidad garantizada por décadas sin alterar la
+                  gama tonal original.
+                </p>
+              </li>
+
+              <li class="edition__item">
+                <h3>Presentación de las copias</h3>
+                <p>
+                  Cada copia respeta íntegramente el encuadre del negativo sin
+                  recortes, incluye certificado de autenticidad y se entrega
+                  protegida en papel seda libre de ácido dentro de embalaje
+                  rígido o lista para colgar si eliges enmarcado.
+                </p>
+              </li>
+
+              <li class="edition__item">
+                <h3>Despacho y retiro</h3>
+                <p>
+                  Preparación en 5 a 7 días hábiles. Despacho asegurado a todo
+                  Chile por $ 8.500 — gratuito en pedidos desde $ 150.000 — o
+                  retiro coordinado sin costo en taller en Santiago.
+                </p>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 4 · TRAYECTORIA -->
+          <section class="bio" id="trayectoria" aria-labelledby="bio-heading">
+            <div class="bio__grid">
+              <figure class="bio__portrait">
+                <div class="bio__portrait-box">
+                  <img
+                    src="https://baxtalo.wordpress.com/wp-content/uploads/2015/03/luis-navarro-b-n.jpg"
+                    alt="Retrato de Luis Navarro Vega"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <figcaption>Luis Navarro Vega, Antofagasta, 1938</figcaption>
+              </figure>
+
+              <div class="bio__body">
+                <h2 id="bio-heading">Luis Navarro</h2>
+
+                <p class="bio__lead">
+                  Fotógrafo documentalista chileno cuya obra abarca desde la
+                  denuncia en la Vicaría de la Solidaridad y el hallazgo de
+                  Lonquén hasta su ensayo de más de tres décadas junto a
+                  familias gitanas en Chile.
+                </p>
+
+                <p class="bio__text">
+                  Formado en Bellas Artes en Antofagasta y cofundador de la
+                  Asociación de Fotógrafos Independientes (AFI), ha construido
+                  un archivo esencial para la memoria colectiva del país,
+                  reconocido con el Premio Altazor e integrado en la colección
+                  permanente del Museo de Arte Contemporáneo.
+                </p>
+
+                <ol class="tl">
+                  <li>
+                    <span class="tl__y">1938</span>
+                    <p>
+                      Nace en Antofagasta; estudia Bellas Artes en la
+                      Universidad del Norte.
+                    </p>
+                  </li>
+                  <li>
+                    <span class="tl__y">1976–1981</span>
+                    <p>
+                      Fotógrafo de la Vicaría de la Solidaridad y la revista
+                      Solidaridad.
+                    </p>
+                  </li>
+                  <li class="tl__key">
+                    <span class="tl__y">1978</span>
+                    <p>
+                      Registra los hornos de Lonquén y retrata «Niños de Puerto
+                      Montt» (colección MAC).
+                    </p>
+                  </li>
+                  <li class="tl__key">
+                    <span class="tl__y">1981</span>
+                    <p>
+                      Cofunda la Asociación de Fotógrafos Independientes (AFI)
+                      tras su detención.
+                    </p>
+                  </li>
+                  <li>
+                    <span class="tl__y">1994–2004</span>
+                    <p>
+                      Curador fotográfico del Centro Cultural Estación Mapocho.
+                    </p>
+                  </li>
+                  <li class="tl__key">
+                    <span class="tl__y">2011</span>
+                    <p>
+                      Premio Altazor de las Artes Nacionales en categoría
+                      Fotografía.
+                    </p>
+                  </li>
+                  <li>
+                    <span class="tl__y">2014</span>
+                    <p>
+                      Publica Foturí, Gitanos de Chile (Editorial Ocho Libros).
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">
+          <div class="foot__top">
+            <span class="foot__big"></span>
+            <div class="foot__links">
+              <a href="#catalogo">Catálogo</a>
+              <a href="#trayectoria">Trayectoria</a>
+              <button
+                type="button"
+                id="footer-cart-btn"
+                aria-label="Abrir bolsa"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3.5 6.25h11l-.75 8.75H4.25L3.5 6.25Z" />
+                  <path d="M6.5 6.25V5a2.5 2.5 0 0 1 5 0v1.25" />
+                </svg>
+                <span class="foot__cart-count" id="footer-cart-count">0</span>
+              </button>
+            </div>
+          </div>
+          <div class="foot__bottom">
+            <span
+              >© 2026 Luis Navarro Vega. Todos los derechos reservados.</span
+            >
+            <span>Santiago, Chile</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- VISTA DE OBRA -->
+    <section
+      class="view"
+      id="work-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-work-title"
+      hidden
+    >
+      <div class="view__in">
+        <div class="view__stage is-dark" id="work-modal-stage">
+          <div class="view__wall">
+            <button
+              type="button"
+              class="wall-toggle"
+              id="wall-toggle"
+              role="switch"
+              aria-checked="false"
+              aria-label="Alternar entre fondo oscuro y muro claro"
+              title="Cambiar fondo"
+            >
+              <span class="wall-toggle__track" aria-hidden="true">
+                <span class="wall-toggle__thumb"></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="view__frame">
+            <div class="frame-preview frame--none" id="frame-preview">
+              <img
+                id="modal-work-img"
+                src=""
+                alt=""
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <div class="view__pager">
+            <button type="button" id="modal-prev">Anterior</button>
+            <button type="button" id="modal-next">Siguiente</button>
+          </div>
+        </div>
+
+        <aside class="view__panel">
+          <button
+            type="button"
+            class="view__close"
+            data-close-modal="work-modal"
+            aria-label="Cerrar vista de obra"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="4" x2="14" y2="14" />
+              <line x1="14" y1="4" x2="4" y2="14" />
+            </svg>
+          </button>
+
+          <div class="view__head">
+            <h2 class="view__title" id="modal-work-title">Título</h2>
+            <p class="view__sub" id="modal-work-meta"></p>
+            <p class="view__note" id="modal-work-note"></p>
+          </div>
+
+          <form id="work-modal-form" class="view__form">
+            <fieldset class="opt">
+              <legend>Tamaño</legend>
+              <div id="modal-sizes"></div>
+            </fieldset>
+
+            <fieldset class="opt">
+              <legend>Enmarcado</legend>
+              <div id="modal-frames"></div>
+            </fieldset>
+
+            <div class="buy">
+              <div class="buy__row">
+                <span>Total</span>
+                <span class="buy__total" id="modal-total">$ 85.000</span>
+              </div>
+              <button type="submit" class="btn">Adquirir</button>
+              <p class="buy__note">Toda la ganancia es para el autor.</p>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CARRITO LATERAL -->
+    <aside
+      class="drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      hidden
+    >
+      <div class="drawer__backdrop" data-close-drawer></div>
+      <div class="drawer__panel">
+        <header class="drawer__head">
+          <h2 id="cart-drawer-title">Bolsa</h2>
+          <button
+            type="button"
+            class="drawer__close"
+            data-close-drawer
+            aria-label="Cerrar bolsa"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="4" x2="14" y2="14" />
+              <line x1="14" y1="4" x2="4" y2="14" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="drawer__body" id="cart-items-wrap"></div>
+
+        <footer class="drawer__foot" id="cart-footer">
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="cart-subtotal">$ 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Envío</span>
+              <span id="cart-shipping">$ 8.500</span>
+            </div>
+            <div class="summary-row summary-row--total">
+              <span>Total</span>
+              <span id="cart-total">$ 0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn" id="go-checkout-btn">
+            Ir al checkout
+          </button>
+        </footer>
+      </div>
+    </aside>
+
+    <!-- CHECKOUT SIMPLE -->
+    <section
+      class="checkout"
+      id="checkout-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkout-title"
+      hidden
+    >
+      <div class="checkout__backdrop" data-close-modal="checkout-modal"></div>
+      <div class="checkout__dialog">
+        <button
+          type="button"
+          class="checkout__close"
+          data-close-modal="checkout-modal"
+          aria-label="Cerrar checkout"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="4" x2="14" y2="14" />
+            <line x1="14" y1="4" x2="4" y2="14" />
+          </svg>
+        </button>
+
+        <div class="checkout__layout" id="checkout-form-view">
+          <div class="checkout__main">
+            <h2 class="checkout__title" id="checkout-title">
+              Finalizar pedido
+            </h2>
+
+            <form id="checkout-form" novalidate>
+              <div class="co-block">
+                <h3>Contacto</h3>
+                <div class="co-grid">
+                  <label class="field field--full">
+                    <span>Nombre completo</span>
+                    <input
+                      type="text"
+                      name="fullName"
+                      id="co-name"
+                      autocomplete="name"
+                      placeholder="Camila Rojas Morales"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Correo</span>
+                    <input
+                      type="email"
+                      name="email"
+                      id="co-email"
+                      autocomplete="email"
+                      placeholder="camila@ejemplo.cl"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Teléfono</span>
+                    <input
+                      type="tel"
+                      name="phone"
+                      id="co-phone"
+                      autocomplete="tel"
+                      placeholder="+56 9 8765 4321"
+                      required
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <div class="co-block">
+                <h3>Entrega</h3>
+                <div class="co-radios" role="radiogroup" aria-label="Entrega">
+                  <label class="co-radio">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      value="shipping"
+                      checked
+                    />
+                    <span>
+                      <strong>Despacho a domicilio</strong>
+                      <small id="co-shipping-hint"
+                        >$ 8.500 (Gratis desde $ 150.000)</small
+                      >
+                    </span>
+                  </label>
+                  <label class="co-radio">
+                    <input type="radio" name="delivery" value="pickup" />
+                    <span>
+                      <strong>Retiro en taller</strong>
+                      <small>Santiago · Sin costo</small>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="co-grid co-grid--addr" id="co-address-fields">
+                  <label class="field field--full">
+                    <span>Dirección</span>
+                    <input
+                      type="text"
+                      name="address"
+                      id="co-address"
+                      autocomplete="street-address"
+                      placeholder="Calle, número y depto"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Comuna</span>
+                    <input
+                      type="text"
+                      name="commune"
+                      id="co-commune"
+                      placeholder="Providencia"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Región</span>
+                    <input
+                      type="text"
+                      name="region"
+                      id="co-region"
+                      value="Región Metropolitana"
+                      required
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <div class="co-block">
+                <h3>Pago</h3>
+                <div class="co-radios" role="radiogroup" aria-label="Pago">
+                  <label class="co-radio">
+                    <input type="radio" name="payment" value="webpay" checked />
+                    <span>
+                      <strong>Webpay</strong>
+                      <small>Débito o crédito</small>
+                    </span>
+                  </label>
+                  <label class="co-radio">
+                    <input type="radio" name="payment" value="transfer" />
+                    <span>
+                      <strong>Transferencia bancaria</strong>
+                      <small>Directa al autor</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <p class="form-error" id="checkout-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn" id="checkout-submit-btn">
+                Confirmar pedido — $ 0
+              </button>
+            </form>
+          </div>
+
+          <aside class="checkout__summary" aria-label="Resumen de pedido">
+            <h3>Resumen</h3>
+            <ul class="co-items" id="checkout-items"></ul>
+
+            <div class="summary-rows summary-rows--top">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="co-subtotal">$ 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Envío</span>
+                <span id="co-shipping">$ 0</span>
+              </div>
+              <div class="summary-row summary-row--total">
+                <span>Total</span>
+                <span id="co-total">$ 0</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="checkout__done" id="checkout-success-view" hidden>
+          <h2>Pedido confirmado</h2>
+          <p class="checkout__code" id="co-order-code">LN-2026-0000</p>
+          <p class="checkout__desc" id="co-order-desc"></p>
+          <div class="checkout__details" id="co-order-details"></div>
+          <button type="button" class="btn checkout__back" id="co-done-btn">
+            Volver al archivo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
