@@ -784,12 +784,22 @@
   });
 
   /* ========================================================================
-     MOVIMIENTO EDITORIAL SOLO POR MÁSCARA (SIN OPACIDAD)
+     REVEAL INICIAL ÚNICO POR MÁSCARA (HERO Y GALERÍA, SIN SCROLLTRIGGER)
      ======================================================================== */
   if (hasGSAP) {
     const { gsap } = window;
+    const galleryPlates = $$(".catalog-grid .work__plate");
+    const galleryImgs = $$(".catalog-grid .work__img");
+    const galleryCaps = $$(".catalog-grid .cap");
 
-    document.fonts.ready.then(() => {
+    if (!prefersReducedMotion) {
+      if (galleryPlates.length) gsap.set(galleryPlates, { clipPath: "inset(100% 0% 0% 0%)" });
+      if (galleryImgs.length) gsap.set(galleryImgs, { scale: 1.08 });
+      if (galleryCaps.length) gsap.set(galleryCaps, { clipPath: "inset(100% 0% 0% 0%)" });
+    }
+
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(() => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -813,7 +823,7 @@
           clearProps: "clipPath,transform"
         };
 
-        /* Hero compacto: únicamente máscaras (SplitText + clip-path) */
+        /* Hero compacto y galería: únicamente máscaras en carga inicial */
         const titleSplit =
           typeof window.SplitText !== "undefined"
             ? window.SplitText.create(".hero__title", { type: "lines", mask: "lines" })
@@ -858,134 +868,56 @@
 
         heroTl.fromTo(".hero__cta", upMaskFrom, upMaskTo, 0.24);
 
-        if (typeof window.ScrollTrigger !== "undefined") {
-          /* Títulos de sección y pie */
-          $$(".catalog__head h2, .edition h2, .bio h2, .foot__big").forEach((el) => {
-            gsap.fromTo(el, titleMaskFrom, {
-              ...titleMaskTo,
-              duration: 1.05,
-              ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 95%", once: true }
-            });
-          });
-
-          /* Obras del catálogo: cortina vertical + ajuste de escala */
-          $$(".catalog-grid .work").forEach((li) => {
-            const plate = $(".work__plate", li);
-            const img = $(".work__img", li);
-            const cap = $(".cap", li);
-
-            const tl = gsap.timeline({
-              scrollTrigger: { trigger: li, start: "top 95%", once: true }
-            });
-
-            tl.fromTo(
-              plate,
-              { clipPath: "inset(100% 0% 0% 0%)" },
-              {
-                clipPath: "inset(0% 0% 0% 0%)",
-                duration: 1.05,
-                ease: "expo.inOut",
-                clearProps: "clipPath"
-              },
-              0
-            )
-              .fromTo(
-                img,
-                { scale: 1.08 },
-                {
-                  scale: 1,
-                  duration: 1.05,
-                  ease: "expo.inOut",
-                  clearProps: "transform"
-                },
-                0
-              )
-              .fromTo(
-                cap,
-                { clipPath: "inset(100% 0% 0% 0%)" },
-                {
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  duration: 0.75,
-                  ease,
-                  clearProps: "clipPath"
-                },
-                0.35
-              );
-          });
-
-          /* Copias, papel y despacho (solo máscara) */
-          const editionEl = $(".edition");
-          if (editionEl) {
-            const editionLead = $(".edition__lead", editionEl);
-            if (editionLead) {
-              gsap.fromTo(editionLead, upMaskFrom, {
-                ...upMaskTo,
-                scrollTrigger: { trigger: editionLead, start: "top 90%", once: true }
-              });
-            }
-
-            const editionItems = $$(".edition__item", editionEl);
-            if (editionItems.length) {
-              gsap.fromTo(
-                editionItems,
-                { clipPath: "inset(100% 0% 0% 0%)", y: 12 },
-                {
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  y: 0,
-                  duration: 0.85,
-                  stagger: 0.08,
-                  ease,
-                  clearProps: "clipPath,transform",
-                  scrollTrigger: { trigger: ".edition__grid", start: "top 88%", once: true }
-                }
-              );
-            }
-          }
-
-          /* Trayectoria */
-          gsap.fromTo(
-            ".bio__portrait-box",
+        if (galleryPlates.length) {
+          heroTl.fromTo(
+            galleryPlates,
             { clipPath: "inset(100% 0% 0% 0%)" },
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: 1.15,
+              duration: 1.05,
+              stagger: 0.06,
               ease: "expo.inOut",
-              clearProps: "clipPath",
-              scrollTrigger: { trigger: ".bio__portrait-box", start: "top 88%", once: true }
-            }
+              clearProps: "clipPath"
+            },
+            0.24
           );
+        }
 
-          if (typeof window.SplitText !== "undefined") {
-            const leadSplit = window.SplitText.create(".bio__lead", {
-              type: "lines",
-              mask: "lines"
-            });
-            if (leadSplit && leadSplit.lines && leadSplit.lines.length) {
-              gsap.from(leadSplit.lines, {
-                yPercent: 105,
-                duration: 0.95,
-                stagger: 0.07,
-                ease,
-                clearProps: "transform",
-                scrollTrigger: { trigger: ".bio__lead", start: "top 86%", once: true }
-              });
-            }
-          }
+        if (galleryImgs.length) {
+          heroTl.fromTo(
+            galleryImgs,
+            { scale: 1.08 },
+            {
+              scale: 1,
+              duration: 1.05,
+              stagger: 0.06,
+              ease: "expo.inOut",
+              clearProps: "transform"
+            },
+            0.24
+          );
+        }
 
-          gsap.fromTo(
-            ".tl li",
-            { clipPath: "inset(0% 0% 100% 0%)", y: 10 },
+        if (galleryCaps.length) {
+          heroTl.fromTo(
+            galleryCaps,
+            { clipPath: "inset(100% 0% 0% 0%)" },
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              y: 0,
               duration: 0.75,
-              stagger: 0.05,
+              stagger: 0.06,
               ease,
-              clearProps: "clipPath,transform",
-              scrollTrigger: { trigger: ".tl", start: "top 86%", once: true }
-            }
+              clearProps: "clipPath"
+            },
+            0.59
           );
+        }
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        const galleryEls = [...galleryPlates, ...galleryImgs, ...galleryCaps];
+        if (galleryEls.length) {
+          gsap.set(galleryEls, { clearProps: "clipPath,transform" });
         }
       });
     });
